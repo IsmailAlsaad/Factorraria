@@ -42,7 +42,7 @@ namespace Factorraria.Common.Statues
             // slot). Server / single-player only, and never while a cart carries it (the cart moves it, it isn't wandering).
             if (held
                 && Main.netMode != NetmodeID.MultiplayerClient
-                && !npc.GetGlobalNPC<CartPassengerGlobalNPC>().IsCarried
+                && CartPassengerGlobalNPC.CarrierIdOf(npc) <= 0
                 && Vector2.Distance(npc.Center, statue.Center) > DespawnDistanceTiles * 16f)
             {
                 held = false;

@@ -59,7 +59,7 @@ namespace Factorraria.Common.Carts
 
             NPC npc = Main.npc[cart.PassengerNpc];
 
-            if (!npc.active || npc.GetGlobalNPC<CartPassengerGlobalNPC>().CarrierCartId != cart.Id)
+            if (!npc.active || CartPassengerGlobalNPC.CarrierIdOf(npc) != cart.Id)
             {
                 return null; // died, despawned, or the slot now holds another NPC (its tag was reset by SetDefaults)
             }
@@ -137,9 +137,9 @@ namespace Factorraria.Common.Carts
                     continue;
                 }
 
-                CartPassengerGlobalNPC tag = npc.GetGlobalNPC<CartPassengerGlobalNPC>();
+                CartPassengerGlobalNPC tag = CartPassengerGlobalNPC.Of(npc);
 
-                if (tag.CarrierCartId > 0 || tag.PickupCooldown > 0)
+                if (tag == null || tag.CarrierCartId > 0 || tag.PickupCooldown > 0)
                 {
                     continue;
                 }
@@ -171,9 +171,9 @@ namespace Factorraria.Common.Carts
                     continue;
                 }
 
-                CartPassengerGlobalNPC tag = npc.GetGlobalNPC<CartPassengerGlobalNPC>();
+                CartPassengerGlobalNPC tag = CartPassengerGlobalNPC.Of(npc);
 
-                if (tag.CarrierCartId > 0)
+                if (tag == null || tag.CarrierCartId > 0)
                 {
                     continue; // another cart took it earlier this tick
                 }
@@ -352,7 +352,7 @@ namespace Factorraria.Common.Carts
                     continue;
                 }
 
-                int carrierId = npc.GetGlobalNPC<CartPassengerGlobalNPC>().CarrierCartId;
+                int carrierId = CartPassengerGlobalNPC.CarrierIdOf(npc);
 
                 if (carrierId <= 0)
                 {
@@ -390,7 +390,7 @@ namespace Factorraria.Common.Carts
                     continue;
                 }
 
-                int carrierId = npc.GetGlobalNPC<CartPassengerGlobalNPC>().CarrierCartId;
+                int carrierId = CartPassengerGlobalNPC.CarrierIdOf(npc);
 
                 if (carrierId > 0)
                 {
@@ -406,7 +406,7 @@ namespace Factorraria.Common.Carts
         /// </summary>
         public static void DrawRider(Cart cart)
         {
-            if (!riders.TryGetValue(cart.Id, out NPC npc) || !npc.active || npc.GetGlobalNPC<CartPassengerGlobalNPC>().CarrierCartId != cart.Id)
+            if (!riders.TryGetValue(cart.Id, out NPC npc) || !npc.active || CartPassengerGlobalNPC.CarrierIdOf(npc) != cart.Id)
             {
                 return;
             }
@@ -494,8 +494,15 @@ namespace Factorraria.Common.Carts
                 return; // try again next tick
             }
 
+            CartPassengerGlobalNPC savedTag = CartPassengerGlobalNPC.Of(npc);
+
+            if (savedTag == null)
+            {
+                return; // no tag on this NPC (yet): try again next tick
+            }
+
             cart.PendingPassenger = null;
-            Capture(cart, npc, npc.GetGlobalNPC<CartPassengerGlobalNPC>(), false);
+            Capture(cart, npc, savedTag, false);
         }
 
         private static NPC FindSavedNpc(int type, string givenName, Vector2 near)
@@ -507,7 +514,7 @@ namespace Factorraria.Common.Carts
             {
                 NPC npc = Main.npc[i];
 
-                if (!npc.active || npc.type != type || npc.GetGlobalNPC<CartPassengerGlobalNPC>().CarrierCartId > 0)
+                if (!npc.active || npc.type != type || CartPassengerGlobalNPC.CarrierIdOf(npc) > 0)
                 {
                     continue;
                 }

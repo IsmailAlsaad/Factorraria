@@ -30,7 +30,7 @@ namespace Factorraria.Common.Carts
         {
             if (npc != null && npc.active && (Main.mapFullscreen || !Main.playerInventory)
                 && CartMapConfig.Current.HideCarriedNpcHead
-                && npc.GetGlobalNPC<CartPassengerGlobalNPC>().IsCarried)
+                && CartPassengerGlobalNPC.CarrierIdOf(npc) > 0)
             {
                 return -1;
             }

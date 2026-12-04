@@ -31,6 +31,23 @@ namespace Factorraria.Common.Carts
             get { return CarrierCartId > 0; }
         }
 
+        /// <summary>
+        /// The tag of this NPC, or null when it has none. Never throws: GetGlobalNPC throws a KeyNotFoundException for an NPC that has no
+        /// instance of this global (seen on a multiplayer client, where it crashed the draw loop), so every caller that loops over
+        /// Main.npc uses this instead.
+        /// </summary>
+        public static CartPassengerGlobalNPC Of(NPC npc)
+        {
+            return npc != null && npc.TryGetGlobalNPC(out CartPassengerGlobalNPC tag) ? tag : null;
+        }
+
+        /// <summary>Id of the cart carrying this NPC; 0 when it is not carried or has no tag.</summary>
+        public static int CarrierIdOf(NPC npc)
+        {
+            CartPassengerGlobalNPC tag = Of(npc);
+            return tag == null ? 0 : tag.CarrierCartId;
+        }
+
         public override void SetDefaults(NPC npc)
         {
             CarrierCartId = 0;

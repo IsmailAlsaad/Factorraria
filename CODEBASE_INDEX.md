@@ -1,5 +1,5 @@
 # CODEBASE INDEX - Factorraria
-generated 2026-11-27 | 463 .cs files | regenerate: `python index_codebase.py` (project root)
+generated 2026-12-04 | 463 .cs files | regenerate: `python index_codebase.py` (project root)
 
 Legend: `+` public `#` protected `~` internal | s=static ab=abstract v=virtual ov=override c=const | `Name(Types)` method, `Name:Type` field/prop | `uses:` other project types used in file | `ns!=X` namespace differs from folder path (matters for `using`) | no line numbers: grep the name | private members and SetDefaults/SetStaticDefaults omitted
 
@@ -138,7 +138,7 @@ tModLoader/other bases -> project types:
     +InstancePerEntity:bool[ov] +AppliesToEntity(Projectile,bool)[ov] +OnSpawn(Projectile,IEntitySource)[ov] +GrappleCanLatchOnTo(Projectile,Player,int,int)[ov]
 **CartPassengerGlobalNPC.cs** uses: CartPassengers
   class CartPassengerGlobalNPC : GlobalNPC
-    +InstancePerEntity:bool[ov] +CarrierCartId:int +PickupCooldown:int +GraceTicks:int +IsCarried:bool +PreAI(NPC)[ov] +PostAI(NPC)[ov] +PreDraw(NPC,SpriteBatch,Vector2,Color)[ov] +CheckActive(NPC)[ov] +CanHitPlayer(NPC,Player,ref int)[ov] +SendExtraAI(NPC,BitWriter,BinaryWriter)[ov] +ReceiveExtraAI(NPC,BitReader,BinaryReader)[ov]
+    +InstancePerEntity:bool[ov] +CarrierCartId:int +PickupCooldown:int +GraceTicks:int +IsCarried:bool +Of(NPC)[s] +CarrierIdOf(NPC)[s] +PreAI(NPC)[ov] +PostAI(NPC)[ov] +PreDraw(NPC,SpriteBatch,Vector2,Color)[ov] +CheckActive(NPC)[ov] +CanHitPlayer(NPC,Player,ref int)[ov] +SendExtraAI(NPC,BitWriter,BinaryWriter)[ov] +ReceiveExtraAI(NPC,BitReader,BinaryReader)[ov]
 **CartPassengers.cs** uses: Cart, CartGeometry, CartModule, CartPassengerGlobalNPC, CartPhysics, CartSound, CartSoundKind, CartSystem
   static class CartPassengers
     +CanCarry(NPC)[s] +GetPassenger(Cart)[s] +Update(Cart)[s] +OnBump(Cart)[s] +Release(Cart,bool)[s] +ReleaseWithVelocity(Cart,Vector2)[s] +GetExtraLift(NPC)[s] +Pin(Cart,NPC)[s] +ClientTick()[s] +DrawingPassenger:a dedicated server never draws) bool[s] +CollectRiders()[s] +DrawRider(Cart)[s] +Save(Cart)[s]
@@ -1669,7 +1669,7 @@ tModLoader/other bases -> project types:
 **CosmicVisualConfig.cs** uses: CosmicRadiationSystem
   class CosmicVisualConfig : ModConfig
     +Mode:ConfigScope[ov] +OnChanged()[ov] +ClientParticlePool:int +ClientDrawBudget:int +ClientHeadSizeMinPx:float +ClientHeadSizeMaxPx:float +ClientHeadGrowTicks:float +ClientHaloScale:float +ClientHaloBrightness:float +ClientFadeOutStart:float +ClientLifeFadeStart:float +ClientBrightness:float +ClientTrailTiles:float +ClientTrailPixelPx:float +ClientWaveAmplitudePx:float +ClientWaveLengthTiles:float +BoltLifeTicks:int +BoltBaseWidthPx:float +BoltWidthPerDecadePx:float +BoltMaxWidthPx:float +BoltLightIntensity:float +StrikeFlashSizePx:float +IonizedLightIntensity:float +LocalSimEnabled:bool +LocalSimDensityBoost:float +LocalSimHalfWidthTiles:float +LocalSimHalfHeightTiles:float +LocalSimMaxParticles:int +LocalSimOffRadiusTiles:float +LocalSimBrightness:float +LocalSimFadeSeconds:float +ThunderBigTier:float +Apply(CosmicRadiationSystem)
-**FurnaceOffsetConfig.cs**
+**DevConfig.cs**
   class DevConfig : ModConfig
     +Mode:ConfigScope[ov] +EnableDebugs:bool +RevealAllRecipes:bool +fireCropOffset:float +animationSpeedDivider:int
 **NetworkConfig.cs**
